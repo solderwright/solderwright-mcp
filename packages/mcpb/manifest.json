@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "solderwright",
   "display_name": "Solderwright",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Design circuits with your AI agent. Ready-made circuit blocks, checks and board files to review. Free, no account.",
   "long_description": "Solderwright gives your assistant a shelf of ready-made circuit blocks and checks to run on them. You get a design to review and files to open in your own tools. This bundle runs a small local bridge that forwards requests to https://mcp.solderwright.com/mcp. It contains no design logic and no secrets.\n\nRequires Node.js 18 or later. No sign-in and no key.\n\nSolderwright is a tool. Results are only as good as the AI model you connect and your own review, and you are responsible for any design you build or use.",
   "author": {

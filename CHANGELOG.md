@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3 — 2026-12-02
+
+Hotfix. `search_blocks` uses real semantic search (BAAI bge-small-en-v1.5, MIT) with a lexical fallback. Work tools that can return a job id no longer open a UI preview; agents call `show_views`, `show_simulation`, or `show_3d` when the user should see the design. The official playbook is in server instructions, the `design_workflow` prompt, and `get_design_knowledge` topic `design-workflow`. FMEA is run twice: a design-phase pass after compose/simulate, and a layout pass after autoroute, each with a test-and-fix loop. Final answers must link our export files, not a document the agent wrote.
+
 ## 0.1.2 — 2026-12-02
 
 Hotfix. `render_views` now returns the schematic SVG as well as the board, including larger composed sheets. Downloadable file URLs are included in the tool result.

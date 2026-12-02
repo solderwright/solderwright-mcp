@@ -1,6 +1,6 @@
 {
   "name": "solderwright-mcp",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Stdio bridge to the hosted Solderwright MCP at https://mcp.solderwright.com/mcp, for clients that can only start a local command.",
   "license": "MIT",
   "type": "module",
