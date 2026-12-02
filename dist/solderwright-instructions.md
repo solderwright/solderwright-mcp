@@ -10,12 +10,13 @@ Server: `https://mcp.solderwright.com/mcp`. No sign-in, no key. Free, with per-c
 
 ## The loop
 
-1. `search_blocks` for what the user needs, then `get_block` on the best hits. Read the badge, the warnings and the ports.
+1. `search_blocks` for what the user actually needs, one need at a time, then `get_block` on the best one or two. Read the badge, the warnings and the ports.
 2. `compose` the blocks and join nets. See the `design-a-circuit` skill.
 3. `run_check`, `dfm_review` and `fmea` for findings. See `check-and-review-a-board`.
 4. `simulate` for bench results. See `simulate-and-read-results`.
 5. `render_views` to show the sheet and board.
 6. `export` for a KiCad 10 project and fab files. See `export-for-fab`.
+7. Optional, all beta: `autoroute` to route copper for the user to review, `simulate_firmware` to watch firmware boot on a model of the board (nRF52840 only), `render_3d` for a GLB of the board.
 
 `get_design_knowledge` has short notes on heat, USB-C Rd, I2C pull-ups, traces and what SPICE leaves out. Use it before you guess.
 
@@ -28,12 +29,21 @@ Server: `https://mcp.solderwright.com/mcp`. No sign-in, no key. Free, with per-c
 - End with a reminder: review every sheet, check values against the datasheets of the parts you buy, and test before building or using anything.
 - You are working for the user, and the user is responsible for any design they build or use. Solderwright is a tool, and results are only as good as the model driving it and the user's review.
 
+## In beta
+
+Firmware simulation, autoroute and a 3D board view are available to try.
+
+- `simulate_firmware` is for nRF52840 boards for now. A clean run does not prove the firmware will work on real hardware. Say that plainly.
+- `autoroute` returns a route for the user to review. The route is a starting point and still needs a human, especially on power and high-current paths.
+- `render_3d` returns a GLB model of the board.
+
 ## Not available yet
 
-Firmware simulation, autoroute, live distributor prices, quotes, a 3D view, and blocks that were built and measured. If a tool for one of these answers that it is not available, tell the user plainly. Do not invent output.
+Live distributor prices, quotes, and blocks that were built and measured. If a tool for one of these answers that it is not available, tell the user plainly. Do not invent output.
 
 ## Limits and housekeeping
 
+- Full block detail is given for a working set of blocks each day, plenty for real design work, and blocks you have already opened stay open. Search for the user's need first and open only the blocks you are seriously considering. If the answer says the allowance is used, tell the user plainly and carry on with the blocks you have.
 - Export files are kept about two hours. Projects are kept about seven days. Tell the user to download what they want to keep.
 - Heavy checks (`run_check`, `simulate`, `export`, `render_views`) can return a job id on a cold start. Poll `get_job` instead of calling again.
 - Boards come out as KiCad files, so the user can open the project and carry on by hand.
@@ -46,8 +56,8 @@ Ask only for what you cannot assume: input source and voltage, output voltage an
 
 ## 2. Pick blocks
 
-- `search_blocks` with a short query and, when you know them, `filters` to remove near misses. Look at three or four hits, not one.
-- `get_block` on each candidate. Read the ports (voltage, current, logic level, analog range, bus), the warnings, the badge, and the bench limits.
+- `search_blocks` with a short query describing the real need and, when you know them, `filters` to remove near misses. Search returns a few short summaries. Look at two or three of them, not one.
+- `get_block` on the candidates you are seriously considering, not on every hit. Read the ports (voltage, current, logic level, analog range, bus), the warnings, the badge, and the bench limits.
 - Prefer the block whose ports match the request. A value variant is an option on a block, not a new block.
 - Blocks are building blocks, not whole boards. Expect to join several.
 
@@ -55,8 +65,8 @@ Ask only for what you cannot assume: input source and voltage, output voltage an
 
 ```json
 {
-  "blocks": [{ "id": "usb-c-sink-5v", "prefix": "USB" }, { "id": "ldo-ams1117-3v3", "prefix": "REG" }],
-  "connections": [{ "name": "V5", "members": ["USB.VBUS", "REG.VIN"] }],
+  "blocks": [{ "id": "<block id from search>", "prefix": "IN" }, { "id": "<block id from search>", "prefix": "REG" }],
+  "connections": [{ "name": "V5", "members": ["IN.<PORT>", "REG.<PORT>"] }],
   "common_gnd": true
 }
 ```
@@ -69,7 +79,7 @@ Ask only for what you cannot assume: input source and voltage, output voltage an
 ## 4. Read the findings
 
 - Report every finding to the user. Do not hide a warning to make the answer tidy.
-- A mismatch is a question, not always an error. Some switching-regulator blocks are drawn idle and declare an output of about 0 V. If one reports a voltage mismatch into a live load, read the block with `get_block` before you decide the connection is wrong, and tell the user what you found.
+- A mismatch is a question, not always an error. Read the block with `get_block` before you decide a connection is wrong, and tell the user what you found.
 - Fix the design with `apply_changes`, then compose or check again. Do not argue with a finding.
 
 ## 5. Hand over
@@ -111,7 +121,7 @@ Pass either `project_id` (a composed project) or `block_id` (one block) to every
 - Four Monte Carlo samples.
 - 0 °C and 85 °C when the bench has a transistor.
 
-The title reads like `7 of 7 corner runs passed. Worst margin 0.338.` It counts runs against the limits written for that bench.
+The title reads like `N of N corner runs passed. Worst margin 0.3.` It counts runs against the limits written for that bench.
 
 ## Reading it
 
@@ -127,7 +137,7 @@ The title reads like `7 of 7 corner runs passed. Worst margin 0.338.` It counts 
 - Every block's badge says how far it has been tested. Mention it when the model is marked limited.
 - The simulation covers each block's own bench. It does not simulate the composed board end to end unless the result says it did.
 - Rate limits are tight for this tool. If you are told to wait, wait. Do not loop.
-- Firmware simulation is not available. Do not try to simulate firmware.
+- Firmware simulation is in beta, for nRF52840 boards for now. Use `simulate_firmware` when the user asks. A clean run does not prove the firmware will work on real hardware. Say that plainly.
 
 Finish by reminding the user to check values against the datasheets and test a built board before relying on any result.
 
@@ -147,7 +157,7 @@ You get a KiCad 10 project, Gerbers, drill files, pick-and-place, IPC-2581 and O
 ## What to tell the user
 
 - The BOM has part numbers. It has no prices and no stock. Live prices are not available yet. The search links only open a search.
-- Copper between blocks is not routed. The user routes the board in KiCad. Autoroute is not available yet.
+- Copper between blocks is not routed by export. `autoroute` (beta) can route it for the user to review. The route is a starting point and still needs a human, especially on power and high-current paths.
 - The files are not a quote and the board has not been built.
 - Files are kept about two hours. Tell the user to download them now.
 - The project opens in KiCad 10, so they can keep editing by hand.

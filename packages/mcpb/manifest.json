@@ -3,8 +3,8 @@
   "name": "solderwright",
   "display_name": "Solderwright",
   "version": "0.1.0",
-  "description": "Design circuits with your AI agent. Circuit blocks, simulation, checks and KiCad files to review. Free, no account.",
-  "long_description": "Solderwright gives your assistant a catalog of circuit blocks and checks to run on them. You get a schematic view, simulation results and KiCad and fab files to review. This bundle runs a small local bridge that forwards requests to https://mcp.solderwright.com/mcp. It contains no design logic and no secrets.\n\nRequires Node.js 18 or later. No sign-in and no key.\n\nSolderwright is a tool. Results are only as good as the AI model you connect and your own review, and you are responsible for any design you build or use.",
+  "description": "Design circuits with your AI agent. Ready-made circuit blocks, checks and board files to review. Free, no account.",
+  "long_description": "Solderwright gives your assistant a shelf of ready-made circuit blocks and checks to run on them. You get a design to review and files to open in your own tools. This bundle runs a small local bridge that forwards requests to https://mcp.solderwright.com/mcp. It contains no design logic and no secrets.\n\nRequires Node.js 18 or later. No sign-in and no key.\n\nSolderwright is a tool. Results are only as good as the AI model you connect and your own review, and you are responsible for any design you build or use.",
   "author": {
     "name": "Solderwright",
     "email": "info@solderwright.com",
@@ -27,63 +27,63 @@
   "tools": [
     {
       "name": "search_blocks",
-      "description": "Find circuit blocks for a need."
+      "description": "Find ready-made circuit blocks for what you are making."
     },
     {
       "name": "get_block",
-      "description": "Read one block: ports, parts, warnings and how far it has been tested."
+      "description": "Look closer at a block your agent found, including how far it has been checked."
     },
     {
       "name": "get_design_knowledge",
-      "description": "Short design notes: heat, USB-C, pull-ups, traces, what SPICE leaves out."
+      "description": "Short design notes from the Solderwright shelf."
     },
     {
       "name": "create_project",
-      "description": "Start an empty project."
+      "description": "Start a design."
     },
     {
       "name": "compose",
-      "description": "Place blocks and join nets. Mismatched ports come back as findings."
+      "description": "Join blocks into a design. Mismatches come back as findings."
     },
     {
       "name": "apply_changes",
-      "description": "Add, remove, connect or disconnect blocks in a project."
+      "description": "Change a design: add, remove or connect blocks."
     },
     {
       "name": "get_state",
-      "description": "Show the current revision of a project."
+      "description": "See where a design stands."
     },
     {
       "name": "diff",
-      "description": "Blocks added and removed between two revisions."
+      "description": "See what changed between two versions."
     },
     {
       "name": "branch",
-      "description": "Name a branch at the current revision."
+      "description": "Try an alternative without losing your place."
     },
     {
       "name": "revert",
-      "description": "Go back to an earlier revision as a new one."
+      "description": "Go back to an earlier version."
     },
     {
       "name": "run_check",
-      "description": "Run ERC, DRC and fab-rule checks."
+      "description": "Check a design before you order."
     },
     {
       "name": "simulate",
-      "description": "Run SPICE benches with tolerance and temperature corners."
+      "description": "See how a circuit responds. A model, not a measurement."
     },
     {
       "name": "export",
-      "description": "KiCad 10 project, Gerbers, drill, pick-and-place, BOM and a fab zip."
+      "description": "Project and board files to open in your own tools."
     },
     {
       "name": "dfm_review",
-      "description": "Manufacturability notes for one fab. Not a quote."
+      "description": "Manufacturability notes. Not a quote."
     },
     {
       "name": "import_board",
-      "description": "Bring in a KiCad, Eagle or other board for a second look."
+      "description": "Bring in a board you already have for a second look."
     },
     {
       "name": "render_views",
@@ -91,11 +91,23 @@
     },
     {
       "name": "fmea",
-      "description": "Partial failure-mode notes. Not a safety analysis."
+      "description": "Partial notes on what could go wrong. Not a safety analysis."
     },
     {
       "name": "get_job",
-      "description": "Read the result of a check that returned a job id."
+      "description": "Pick up the result of a longer-running check."
+    },
+    {
+      "name": "simulate_firmware",
+      "description": "Watch firmware run on a virtual board (beta). A clean run does not prove real hardware."
+    },
+    {
+      "name": "autoroute",
+      "description": "A first-pass board layout to review (beta). It still needs a human."
+    },
+    {
+      "name": "render_3d",
+      "description": "See the board in 3D (beta)."
     }
   ],
   "tools_generated": true,

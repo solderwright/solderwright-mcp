@@ -11,8 +11,8 @@ Ask only for what you cannot assume: input source and voltage, output voltage an
 
 ## 2. Pick blocks
 
-- `search_blocks` with a short query and, when you know them, `filters` to remove near misses. Look at three or four hits, not one.
-- `get_block` on each candidate. Read the ports (voltage, current, logic level, analog range, bus), the warnings, the badge, and the bench limits.
+- `search_blocks` with a short query describing the real need and, when you know them, `filters` to remove near misses. Search returns a few short summaries. Look at two or three of them, not one.
+- `get_block` on the candidates you are seriously considering, not on every hit. Read the ports (voltage, current, logic level, analog range, bus), the warnings, the badge, and the bench limits.
 - Prefer the block whose ports match the request. A value variant is an option on a block, not a new block.
 - Blocks are building blocks, not whole boards. Expect to join several.
 
@@ -20,8 +20,8 @@ Ask only for what you cannot assume: input source and voltage, output voltage an
 
 ```json
 {
-  "blocks": [{ "id": "usb-c-sink-5v", "prefix": "USB" }, { "id": "ldo-ams1117-3v3", "prefix": "REG" }],
-  "connections": [{ "name": "V5", "members": ["USB.VBUS", "REG.VIN"] }],
+  "blocks": [{ "id": "<block id from search>", "prefix": "IN" }, { "id": "<block id from search>", "prefix": "REG" }],
+  "connections": [{ "name": "V5", "members": ["IN.<PORT>", "REG.<PORT>"] }],
   "common_gnd": true
 }
 ```
@@ -34,7 +34,7 @@ Ask only for what you cannot assume: input source and voltage, output voltage an
 ## 4. Read the findings
 
 - Report every finding to the user. Do not hide a warning to make the answer tidy.
-- A mismatch is a question, not always an error. Some switching-regulator blocks are drawn idle and declare an output of about 0 V. If one reports a voltage mismatch into a live load, read the block with `get_block` before you decide the connection is wrong, and tell the user what you found.
+- A mismatch is a question, not always an error. Read the block with `get_block` before you decide a connection is wrong, and tell the user what you found.
 - Fix the design with `apply_changes`, then compose or check again. Do not argue with a finding.
 
 ## 5. Hand over

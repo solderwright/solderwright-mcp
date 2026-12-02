@@ -19,7 +19,7 @@ You get a KiCad 10 project, Gerbers, drill files, pick-and-place, IPC-2581 and O
 ## What to tell the user
 
 - The BOM has part numbers. It has no prices and no stock. Live prices are not available yet. The search links only open a search.
-- Copper between blocks is not routed. The user routes the board in KiCad. Autoroute is not available yet.
+- Copper between blocks is not routed by export. `autoroute` (beta) can route it for the user to review. The route is a starting point and still needs a human, especially on power and high-current paths.
 - The files are not a quote and the board has not been built.
 - Files are kept about two hours. Tell the user to download them now.
 - The project opens in KiCad 10, so they can keep editing by hand.

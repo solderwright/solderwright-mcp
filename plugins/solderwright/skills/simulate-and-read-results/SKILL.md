@@ -14,7 +14,7 @@ description: Run Solderwright SPICE benches and explain the results: corner runs
 - Four Monte Carlo samples.
 - 0 °C and 85 °C when the bench has a transistor.
 
-The title reads like `7 of 7 corner runs passed. Worst margin 0.338.` It counts runs against the limits written for that bench.
+The title reads like `N of N corner runs passed. Worst margin 0.3.` It counts runs against the limits written for that bench.
 
 ## Reading it
 
@@ -30,6 +30,6 @@ The title reads like `7 of 7 corner runs passed. Worst margin 0.338.` It counts 
 - Every block's badge says how far it has been tested. Mention it when the model is marked limited.
 - The simulation covers each block's own bench. It does not simulate the composed board end to end unless the result says it did.
 - Rate limits are tight for this tool. If you are told to wait, wait. Do not loop.
-- Firmware simulation is not available. Do not try to simulate firmware.
+- Firmware simulation is in beta, for nRF52840 boards for now. Use `simulate_firmware` when the user asks. A clean run does not prove the firmware will work on real hardware. Say that plainly.
 
 Finish by reminding the user to check values against the datasheets and test a built board before relying on any result.

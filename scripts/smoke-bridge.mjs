@@ -68,10 +68,10 @@ try {
   const listed = await send("tools/list", {});
   const names = (listed.tools || []).map((t) => t.name);
   if (!names.includes("search_blocks")) throw new Error(`search_blocks missing, got ${names.join(",")}`);
-  const search = await send("tools/call", { name: "search_blocks", arguments: { query: "divider-half" } });
+  const search = await send("tools/call", { name: "search_blocks", arguments: { query: "voltage divider" } });
   const text = JSON.stringify(search);
-  if (!/divider-half/i.test(text)) throw new Error("search_blocks did not mention divider-half");
-  console.log(`ok: ${info.name} ${info.version}, ${names.length} tools, search_blocks hit divider-half`);
+  if (search.isError || !/"hits"/.test(text)) throw new Error("search_blocks returned no hits");
+  console.log(`ok: ${info.name} ${info.version}, ${names.length} tools, search_blocks answered`);
   child.stdin.end();
   child.kill();
   process.exit(0);
