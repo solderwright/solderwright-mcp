@@ -1,0 +1,7 @@
+node_modules/
+.pkg-stage/
+*.log
+.DS_Store
+.npmrc
+.env
+.env.*

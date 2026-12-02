@@ -1,0 +1,35 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "solderwright",
+  "version": "0.1.0",
+  "description": "Design circuits with your AI agent. Circuit blocks, simulation, checks and KiCad files to review. Free, no account.",
+  "author": {
+    "name": "Solderwright",
+    "email": "info@solderwright.com",
+    "url": "https://solderwright.com/"
+  },
+  "homepage": "https://solderwright.com/connect/",
+  "repository": "https://github.com/solderwright/solderwright-mcp",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "pcb",
+    "kicad",
+    "circuit",
+    "electronics"
+  ],
+  "logo": "./assets/logo.png",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Solderwright",
+        "shortDescription": "Design circuits with your AI agent. Circuit blocks, simulation, checks and KiCad files to review. Free, no account.",
+        "developerName": "Solderwright",
+        "websiteURL": "https://solderwright.com/",
+        "privacyPolicyURL": "https://solderwright.com/privacy/",
+        "termsOfServiceURL": "https://solderwright.com/terms/",
+        "logo": "./assets/logo.png"
+      }
+    }
+  }
+}

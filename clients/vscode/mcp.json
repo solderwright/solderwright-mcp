@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "solderwright": {
+      "type": "http",
+      "url": "https://mcp.solderwright.com/mcp"
+    }
+  }
+}

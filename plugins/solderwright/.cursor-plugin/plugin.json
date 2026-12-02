@@ -1,0 +1,23 @@
+{
+  "name": "solderwright",
+  "description": "Design circuits with your AI agent. Circuit blocks, simulation, checks and KiCad files to review. Free, no account.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Solderwright",
+    "email": "info@solderwright.com"
+  },
+  "homepage": "https://solderwright.com/connect/",
+  "repository": "https://github.com/solderwright/solderwright-mcp",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "pcb",
+    "kicad",
+    "circuit",
+    "electronics",
+    "solderwright"
+  ],
+  "logo": "assets/logo.svg",
+  "skills": "skills",
+  "mcpServers": "mcp.json"
+}

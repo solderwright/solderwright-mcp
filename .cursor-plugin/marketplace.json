@@ -1,0 +1,17 @@
+{
+  "name": "solderwright",
+  "owner": {
+    "name": "Solderwright",
+    "email": "info@solderwright.com"
+  },
+  "metadata": {
+    "description": "Solderwright: circuit blocks, checks and KiCad files for your AI."
+  },
+  "plugins": [
+    {
+      "name": "solderwright",
+      "source": "plugins/solderwright",
+      "description": "Design circuits with your AI agent. Circuit blocks, simulation, checks and KiCad files to review. Free, no account."
+    }
+  ]
+}

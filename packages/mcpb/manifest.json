@@ -1,0 +1,123 @@
+{
+  "manifest_version": "0.3",
+  "name": "solderwright",
+  "display_name": "Solderwright",
+  "version": "0.1.0",
+  "description": "Design circuits with your AI agent. Circuit blocks, simulation, checks and KiCad files to review. Free, no account.",
+  "long_description": "Solderwright gives your assistant a catalog of circuit blocks and checks to run on them. You get a schematic view, simulation results and KiCad and fab files to review. This bundle runs a small local bridge that forwards requests to https://mcp.solderwright.com/mcp. It contains no design logic and no secrets.\n\nRequires Node.js 18 or later. No sign-in and no key.\n\nSolderwright is a tool. Results are only as good as the AI model you connect and your own review, and you are responsible for any design you build or use.",
+  "author": {
+    "name": "Solderwright",
+    "email": "info@solderwright.com",
+    "url": "https://solderwright.com/"
+  },
+  "homepage": "https://solderwright.com/connect/",
+  "documentation": "https://solderwright.com/docs/",
+  "support": "mailto:info@solderwright.com",
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "server/solderwright-mcp.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server/solderwright-mcp.js"
+      ]
+    }
+  },
+  "tools": [
+    {
+      "name": "search_blocks",
+      "description": "Find circuit blocks for a need."
+    },
+    {
+      "name": "get_block",
+      "description": "Read one block: ports, parts, warnings and how far it has been tested."
+    },
+    {
+      "name": "get_design_knowledge",
+      "description": "Short design notes: heat, USB-C, pull-ups, traces, what SPICE leaves out."
+    },
+    {
+      "name": "create_project",
+      "description": "Start an empty project."
+    },
+    {
+      "name": "compose",
+      "description": "Place blocks and join nets. Mismatched ports come back as findings."
+    },
+    {
+      "name": "apply_changes",
+      "description": "Add, remove, connect or disconnect blocks in a project."
+    },
+    {
+      "name": "get_state",
+      "description": "Show the current revision of a project."
+    },
+    {
+      "name": "diff",
+      "description": "Blocks added and removed between two revisions."
+    },
+    {
+      "name": "branch",
+      "description": "Name a branch at the current revision."
+    },
+    {
+      "name": "revert",
+      "description": "Go back to an earlier revision as a new one."
+    },
+    {
+      "name": "run_check",
+      "description": "Run ERC, DRC and fab-rule checks."
+    },
+    {
+      "name": "simulate",
+      "description": "Run SPICE benches with tolerance and temperature corners."
+    },
+    {
+      "name": "export",
+      "description": "KiCad 10 project, Gerbers, drill, pick-and-place, BOM and a fab zip."
+    },
+    {
+      "name": "dfm_review",
+      "description": "Manufacturability notes for one fab. Not a quote."
+    },
+    {
+      "name": "import_board",
+      "description": "Bring in a KiCad, Eagle or other board for a second look."
+    },
+    {
+      "name": "render_views",
+      "description": "Pictures of the schematic and the board."
+    },
+    {
+      "name": "fmea",
+      "description": "Partial failure-mode notes. Not a safety analysis."
+    },
+    {
+      "name": "get_job",
+      "description": "Read the result of a check that returned a job id."
+    }
+  ],
+  "tools_generated": true,
+  "keywords": [
+    "mcp",
+    "pcb",
+    "kicad",
+    "circuit",
+    "electronics"
+  ],
+  "license": "MIT",
+  "privacy_policies": [
+    "https://solderwright.com/privacy/"
+  ],
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "node": ">=18"
+    }
+  }
+}

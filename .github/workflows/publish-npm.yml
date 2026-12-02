@@ -1,0 +1,51 @@
+name: Publish npm
+
+# Publishes packages/npm (solderwright-mcp) with provenance via npm trusted publishing.
+# No npm token is stored in this repository or in GitHub secrets.
+#
+# First-time catch: npm currently requires the package to already exist on the
+# registry before a trusted publisher can be attached. Do a one-time local
+# `npm publish --access public` of 0.1.0 from a 2FA npm account (dev@solderwright.com)
+# after the GitHub repo is public, then add the trusted publisher below, and use
+# this workflow for every later tag. The trusted-publisher config must complete
+# its first successful Actions publish within 2 days of being created.
+#
+# On npmjs.com → package Settings → Trusted Publisher → GitHub Actions:
+#   Organization or user: solderwright
+#   Repository: solderwright-mcp
+#   Workflow filename: publish-npm.yml
+#   Environment name: (leave blank unless you add a GitHub Environment)
+#   Allowed actions: allow npm publish (and provenance is automatic on OIDC)
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          registry-url: "https://registry.npmjs.org"
+      - name: Require a recent npm for trusted publishing
+        run: npm install -g npm@^11.5.1
+      - name: Check version matches tag
+        working-directory: packages/npm
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          PKG="$(node -p 'require("./package.json").version')"
+          if [ "$TAG" != "$PKG" ]; then
+            echo "tag v$TAG does not match package.json version $PKG"
+            exit 1
+          fi
+      - name: Publish
+        working-directory: packages/npm
+        run: npm publish --access public --provenance

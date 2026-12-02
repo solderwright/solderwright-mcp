@@ -1,0 +1,42 @@
+{
+  "name": "solderwright-mcp",
+  "version": "0.1.0",
+  "description": "Stdio bridge to the hosted Solderwright MCP at https://mcp.solderwright.com/mcp, for clients that can only start a local command.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "solderwright-mcp": "solderwright-mcp.js"
+  },
+  "files": [
+    "solderwright-mcp.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "mcp",
+    "pcb",
+    "kicad",
+    "circuit",
+    "electronics"
+  ],
+  "homepage": "https://solderwright.com/connect/",
+  "author": {
+    "name": "Solderwright",
+    "email": "info@solderwright.com",
+    "url": "https://solderwright.com/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/solderwright/solderwright-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/solderwright/solderwright-mcp/issues",
+    "email": "info@solderwright.com"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

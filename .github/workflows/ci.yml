@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate manifests
+        run: node scripts/validate-manifests.mjs
+      - name: Build packages
+        run: python3 scripts/build-packages.py
+      - name: Validate .mcpb
+        run: |
+          npx --yes @anthropic-ai/mcpb unpack dist/solderwright.mcpb /tmp/solderwright-mcpb
+          npx --yes @anthropic-ai/mcpb validate /tmp/solderwright-mcpb/manifest.json
+          npx --yes @anthropic-ai/mcpb info dist/solderwright.mcpb
+      - name: Bridge smoke test against the public MCP
+        run: node scripts/smoke-bridge.mjs
