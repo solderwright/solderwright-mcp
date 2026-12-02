@@ -3,7 +3,7 @@
   "name": "com.solderwright/solderwright",
   "title": "Solderwright",
   "description": "Design circuits with your AI agent: circuit blocks, simulation, checks and KiCad files.",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "websiteUrl": "https://solderwright.com/connect/",
   "remotes": [
     {

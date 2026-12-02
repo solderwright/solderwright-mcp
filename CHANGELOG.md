@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.5 — 2026-12-02
+
+Search embeddings were rebuilt from the updated typical-use text so semantic ranking actually uses it. Queries like "fast control output", "fast 24 V sinking output", and "switch a load from a GPIO" now rank low-side MOSFET, load-switch, and SSR blocks first; "3.3 V regulator from USB 5 V" ranks the 3.3 V LDO first, and "buck 5 V to 3.3 V" ranks bucks first. The ten common-need spot checks and the MCU queries still hold.
+
+Mains-net classification uses the block's port types and net roles, not name prefixes: `AC_LED` is not a mains net.
+
+Autoroute is capped at about two minutes. If Freerouting cannot finish, the tool returns the partial board and a list of unrouted nets instead of hanging. Board outlines now have an 8 mm margin and wider channels between blocks so the router has room to work.
+
 ## 0.1.4 — 2026-12-02
 
 Hotfix. Search ranks MCU modules first for Wi-Fi / ESP32 / Bluetooth queries, labels each hit exact / adaptable / reference, and states the gap on a near match. Compose accepts bare block ids, publishes a typed input schema, and returns field-level errors. Required ports (power, ground, control) that are left open are errors with a suggested connection; export warns loudly if they remain. Bench stand-in parts on mains / high-voltage blocks are flagged in get_block, compose, and the export BOM. Mains-class nets that sit near low-voltage nets with only the default 0.16 mm net class get a high-severity finding; clearance and creepage are not verified. Check results say whether they cover a catalog block, the assembled project at a revision, or a routed layout. get_state and export list missing deliverables so a single-block reference is not a finished design. FMEA advice and coverage text are honest: the tool reads blocks only and does not check layout traces.
