@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.4 — 2026-12-02
+
+Hotfix. Search ranks MCU modules first for Wi-Fi / ESP32 / Bluetooth queries, labels each hit exact / adaptable / reference, and states the gap on a near match. Compose accepts bare block ids, publishes a typed input schema, and returns field-level errors. Required ports (power, ground, control) that are left open are errors with a suggested connection; export warns loudly if they remain. Bench stand-in parts on mains / high-voltage blocks are flagged in get_block, compose, and the export BOM. Mains-class nets that sit near low-voltage nets with only the default 0.16 mm net class get a high-severity finding; clearance and creepage are not verified. Check results say whether they cover a catalog block, the assembled project at a revision, or a routed layout. get_state and export list missing deliverables so a single-block reference is not a finished design. FMEA advice and coverage text are honest: the tool reads blocks only and does not check layout traces.
+
+
 ## 0.1.3 — 2026-12-02
 
 Hotfix. `search_blocks` uses real semantic search (BAAI bge-small-en-v1.5, MIT) with a lexical fallback. Work tools that can return a job id no longer open a UI preview; agents call `show_views`, `show_simulation`, or `show_3d` when the user should see the design. The official playbook is in server instructions, the `design_workflow` prompt, and `get_design_knowledge` topic `design-workflow`. FMEA is run twice: a design-phase pass after compose/simulate, and a layout pass after autoroute, each with a test-and-fix loop. Final answers must link our export files, not a document the agent wrote.
