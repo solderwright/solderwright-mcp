@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.6 — 2026-12-08
+
+The hosted catalog has 1,136 blocks, and the older custom lithium charger blocks were removed. FMEA can now check a routed layout: return paths, ESP32 antenna keepouts, the saved stackup, and SPICE fault injection. Routing adds constraints, coupled microstrip, zones, skew, and layer export. The bench can cross-probe schematic nets and measure the board. Placement is faster. The `solderwright-mcp` bridge is now on npm (`npx -y solderwright-mcp`) and is published from GitHub Actions with provenance.
+
 ## 0.1.5 — 2026-12-02
 
 Search embeddings were rebuilt from the updated typical-use text so semantic ranking actually uses it. Queries like "fast control output", "fast 24 V sinking output", and "switch a load from a GPIO" now rank low-side MOSFET, load-switch, and SSR blocks first; "3.3 V regulator from USB 5 V" ranks the 3.3 V LDO first, and "buck 5 V to 3.3 V" ranks bucks first. The ten common-need spot checks and the MCU queries still hold.
