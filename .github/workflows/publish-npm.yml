@@ -5,9 +5,10 @@ name: Publish npm
 #
 # First-time catch: npm currently requires the package to already exist on the
 # registry before a trusted publisher can be attached. Do a one-time local
-# `npm publish --access public` of 0.1.0 from a 2FA npm account (dev@solderwright.com)
-# after the GitHub repo is public, then add the trusted publisher below, and use
-# this workflow for every later tag. The trusted-publisher config must complete
+# `npm publish --access public` from the npm account `solderwright` (dev@solderwright.com),
+# then add the trusted publisher below (or `npm trust github solderwright-mcp
+# --repo solderwright/solderwright-mcp --file publish-npm.yml`), and use this
+# workflow for every later tag. The trusted-publisher config must complete
 # its first successful Actions publish within 2 days of being created.
 #
 # On npmjs.com → package Settings → Trusted Publisher → GitHub Actions:
@@ -46,6 +47,16 @@ jobs:
             echo "tag v$TAG does not match package.json version $PKG"
             exit 1
           fi
+      - name: Skip if this version is already on npm
+        id: check
+        working-directory: packages/npm
+        run: |
+          PKG="$(node -p 'require("./package.json").version')"
+          if npm view "solderwright-mcp@$PKG" version >/dev/null 2>&1; then
+            echo "solderwright-mcp@$PKG is already published; nothing to do"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
       - name: Publish
+        if: steps.check.outputs.skip != 'true'
         working-directory: packages/npm
         run: npm publish --access public --provenance
