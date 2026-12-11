@@ -1,21 +1,21 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "solderwright",
-  "version": "0.1.6",
+  "name": "circuitrecall",
+  "version": "0.2.0",
   "description": "Design circuits with your AI agent. Circuit blocks, simulation, checks and KiCad files to review. Free, no account.",
-  "author": { "name": "Solderwright", "email": "info@solderwright.com", "url": "https://solderwright.com/" },
-  "homepage": "https://solderwright.com/connect/",
+  "author": { "name": "CircuitRecall", "email": "info@circuitrecall.com", "url": "https://circuitrecall.com/" },
+  "homepage": "https://circuitrecall.com/connect/",
   "license": "MIT",
   "keywords": ["mcp", "pcb", "kicad", "circuit", "electronics"],
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "Solderwright",
+        "displayName": "CircuitRecall",
         "shortDescription": "Design circuits with your AI agent. Circuit blocks, simulation, checks and KiCad files to review. Free, no account.",
-        "developerName": "Solderwright",
-        "websiteURL": "https://solderwright.com/",
-        "privacyPolicyURL": "https://solderwright.com/privacy/",
-        "termsOfServiceURL": "https://solderwright.com/terms/",
+        "developerName": "CircuitRecall",
+        "websiteURL": "https://circuitrecall.com/",
+        "privacyPolicyURL": "https://circuitrecall.com/privacy/",
+        "termsOfServiceURL": "https://circuitrecall.com/terms/",
         "logo": "./assets/logo.png"
       }
     }

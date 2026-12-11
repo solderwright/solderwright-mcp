@@ -46,30 +46,30 @@ def main():
     logo_png, logo_svg = P / "assets" / "logo.png", P / "assets" / "logo.svg"
 
     d = stage("claude-code"); copy_tree(P / "claude-code", d); shutil.copy(lic, d / "LICENSE"); copy_tree(P / "skills", d / "skills")
-    zip_tree(OUT / "solderwright-claude-code.zip", d, "solderwright")
+    zip_tree(OUT / "circuitrecall-claude-code.zip", d, "circuitrecall")
 
     d = stage("grok"); copy_tree(P / "grok", d); shutil.copy(lic, d / "LICENSE"); (d / "assets").mkdir()
     shutil.copy(logo_svg, d / "assets"); shutil.copy(logo_png, d / "assets"); copy_tree(P / "skills", d / "skills")
-    zip_tree(OUT / "solderwright-grok.zip", d, "solderwright")
+    zip_tree(OUT / "circuitrecall-grok.zip", d, "circuitrecall")
 
     d = stage("chatgpt"); copy_tree(P / "chatgpt", d); shutil.copy(lic, d / "LICENSE"); (d / "assets").mkdir()
     shutil.copy(logo_png, d / "assets"); copy_tree(P / "skills", d / "skills")
-    zip_tree(OUT / "solderwright-chatgpt.zip", d, "solderwright")
+    zip_tree(OUT / "circuitrecall-chatgpt.zip", d, "circuitrecall")
 
     d = stage("mcpb"); copy_tree(P / "mcpb", d); shutil.copy(lic, d / "LICENSE"); shutil.copy(P / "assets" / "logo-512.png", d / "icon.png")
-    (d / "server").mkdir(); shutil.copy(P / "bridge" / "solderwright-mcp.js", d / "server")
-    zip_tree(OUT / "solderwright.mcpb", d)
+    (d / "server").mkdir(); shutil.copy(P / "bridge" / "circuitrecall-mcp.js", d / "server")
+    zip_tree(OUT / "circuitrecall.mcpb", d)
 
     d = stage("skills"); shutil.copy(lic, d / "LICENSE"); copy_tree(P / "skills", d / "skills")
-    zip_tree(OUT / "solderwright-skills.zip", d, "solderwright-skills")
+    zip_tree(OUT / "circuitrecall-skills.zip", d, "circuitrecall-skills")
 
-    shutil.copy(P / "bridge" / "solderwright-mcp.js", OUT / "solderwright-mcp.js")
-    parts = ["# Solderwright instructions\n\nPaste this into your assistant's custom instructions, or the start of a chat, if your client has no skills support.\n"]
-    for s in ["solderwright", "design-a-circuit", "check-and-review-a-board", "simulate-and-read-results", "export-for-fab"]:
+    shutil.copy(P / "bridge" / "circuitrecall-mcp.js", OUT / "circuitrecall-mcp.js")
+    parts = ["# CircuitRecall instructions\n\nPaste this into your assistant's custom instructions, or the start of a chat, if your client has no skills support.\n"]
+    for s in ["circuitrecall", "design-a-circuit", "check-and-review-a-board", "simulate-and-read-results", "export-for-fab"]:
         text = (P / "skills" / s / "SKILL.md").read_text()
         body = re.sub(r"\A---\n.*?\n---\n", "", text, count=1, flags=re.S)
         parts.append(body.strip() + "\n")
-    (OUT / "solderwright-instructions.md").write_text("\n".join(parts))
+    (OUT / "circuitrecall-instructions.md").write_text("\n".join(parts))
 
     shutil.rmtree(ROOT / ".pkg-stage", ignore_errors=True)
     lines = []

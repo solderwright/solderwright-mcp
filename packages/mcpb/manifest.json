@@ -1,26 +1,26 @@
 {
   "manifest_version": "0.3",
-  "name": "solderwright",
-  "display_name": "Solderwright",
-  "version": "0.1.6",
-  "description": "Design circuits with your AI agent. Ready-made circuit blocks, checks and board files to review. Free, no account.",
-  "long_description": "Solderwright gives your assistant a shelf of ready-made circuit blocks and checks to run on them. You get a design to review and files to open in your own tools. This bundle runs a small local bridge that forwards requests to https://mcp.solderwright.com/mcp. It contains no design logic and no secrets.\n\nRequires Node.js 18 or later. No sign-in and no key.\n\nSolderwright is a tool. Results are only as good as the AI model you connect and your own review, and you are responsible for any design you build or use.",
+  "name": "circuitrecall",
+  "display_name": "CircuitRecall",
+  "version": "0.2.0",
+  "description": "Design circuits with your AI agent. Circuit blocks, simulation, checks and KiCad files to review. Free, no account.",
+  "long_description": "CircuitRecall gives your assistant a catalog of circuit blocks and checks to run on them. You get a schematic view, simulation results and KiCad and fab files to review. This bundle runs a small local bridge that forwards requests to https://mcp.circuitrecall.com/mcp. It contains no design logic and no secrets.\n\nRequires Node.js 18 or later. No sign-in and no key.\n\nCircuitRecall is a tool. Results are only as good as the AI model you connect and your own review, and you are responsible for any design you build or use.",
   "author": {
-    "name": "Solderwright",
-    "email": "info@solderwright.com",
-    "url": "https://solderwright.com/"
+    "name": "CircuitRecall",
+    "email": "info@circuitrecall.com",
+    "url": "https://circuitrecall.com/"
   },
-  "homepage": "https://solderwright.com/connect/",
-  "documentation": "https://solderwright.com/docs/",
-  "support": "mailto:info@solderwright.com",
+  "homepage": "https://circuitrecall.com/connect/",
+  "documentation": "https://circuitrecall.com/docs/",
+  "support": "mailto:info@circuitrecall.com",
   "icon": "icon.png",
   "server": {
     "type": "node",
-    "entry_point": "server/solderwright-mcp.js",
+    "entry_point": "server/circuitrecall-mcp.js",
     "mcp_config": {
       "command": "node",
       "args": [
-        "${__dirname}/server/solderwright-mcp.js"
+        "${__dirname}/server/circuitrecall-mcp.js"
       ]
     }
   },
@@ -35,7 +35,19 @@
     },
     {
       "name": "get_design_knowledge",
-      "description": "Short design notes from the Solderwright shelf."
+      "description": "Short design notes from the CircuitRecall shelf."
+    },
+    {
+      "name": "query_clearance",
+      "description": "Copper and courtyard clearance at a point or along a path. A design aid, not a DRC sign-off."
+    },
+    {
+      "name": "impedance",
+      "description": "Closed-form impedance, trace current and via estimates. Not a measurement."
+    },
+    {
+      "name": "score_board",
+      "description": "A per-net review heuristic and three hard rules. The number is not a pass."
     },
     {
       "name": "create_project",
@@ -48,6 +60,10 @@
     {
       "name": "apply_changes",
       "description": "Change a design: add, remove or connect blocks."
+    },
+    {
+      "name": "add_custom_part",
+      "description": "Add a symbol and footprint you supply. A drawing check, not a finished part."
     },
     {
       "name": "get_state",
@@ -70,8 +86,16 @@
       "description": "Check a design before you order."
     },
     {
+      "name": "attach_spice",
+      "description": "Store an ngspice deck on this revision. A model, not a measurement."
+    },
+    {
       "name": "simulate",
       "description": "See how a circuit responds. A model, not a measurement."
+    },
+    {
+      "name": "show_simulation",
+      "description": "Show the user a waveform and SPICE view from a finished simulation."
     },
     {
       "name": "export",
@@ -86,16 +110,16 @@
       "description": "Bring in a board you already have for a second look."
     },
     {
+      "name": "show_views",
+      "description": "Show the user the schematic and board from a finished render or export."
+    },
+    {
       "name": "render_views",
       "description": "Pictures of the schematic and the board."
     },
     {
       "name": "fmea",
-      "description": "Partial notes on what could go wrong. Not a safety analysis."
-    },
-    {
-      "name": "get_job",
-      "description": "Pick up the result of a longer-running check."
+      "description": "Notes on what could go wrong, in a design stage and a layout stage. Not a safety analysis."
     },
     {
       "name": "simulate_firmware",
@@ -108,6 +132,62 @@
     {
       "name": "render_3d",
       "description": "See the board in 3D (beta)."
+    },
+    {
+      "name": "show_3d",
+      "description": "Show the user the board in 3D from a finished 3D render."
+    },
+    {
+      "name": "lookup_offers",
+      "description": "Digi-Key and Mouser search links for a part number. No prices are stored."
+    },
+    {
+      "name": "get_job",
+      "description": "Pick up the result of a longer-running check."
+    },
+    {
+      "name": "open_bench",
+      "description": "Open the bench: a four-channel scope on a block's simulation, with probes and part values to try."
+    },
+    {
+      "name": "bench_trace",
+      "description": "Read the scope channels for one bench."
+    },
+    {
+      "name": "probe_attach",
+      "description": "Put a scope probe on a node or part."
+    },
+    {
+      "name": "probe_move",
+      "description": "Move a probe that is already attached."
+    },
+    {
+      "name": "probe_remove",
+      "description": "Take a probe off a channel."
+    },
+    {
+      "name": "probe_list",
+      "description": "See which probes are attached."
+    },
+    {
+      "name": "set_part_value",
+      "description": "Try a different part value on a bench. The catalog block is not changed."
+    },
+    {
+      "name": "meter_place",
+      "description": "Put the multimeter leads on a bench node or part."
+    },
+    {
+      "name": "bench_meter",
+      "description": "Read volts, current, power or resistance on a bench. A model, not a measurement."
+    },
+    {
+      "name": "bench_analysis",
+      "description": "Run an AC, DC sweep, noise, Monte Carlo or temperature analysis on a bench. A model, not a measurement."
+    },
+    {
+      "name": "bench_views",
+      "description": "Schematic, board and 3D pictures for the bench page."
     }
   ],
   "tools_generated": true,
@@ -120,7 +200,7 @@
   ],
   "license": "MIT",
   "privacy_policies": [
-    "https://solderwright.com/privacy/"
+    "https://circuitrecall.com/privacy/"
   ],
   "compatibility": {
     "platforms": [

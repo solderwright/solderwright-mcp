@@ -1,7 +1,7 @@
 {
   "mcpServers": {
-    "solderwright": {
-      "url": "https://mcp.solderwright.com/mcp"
+    "circuitrecall": {
+      "url": "https://mcp.circuitrecall.com/mcp"
     }
   }
 }

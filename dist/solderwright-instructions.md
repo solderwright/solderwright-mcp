@@ -1,12 +1,12 @@
-# Solderwright instructions
+# CircuitRecall instructions
 
 Paste this into your assistant's custom instructions, or the start of a chat, if your client has no skills support.
 
-# Solderwright MCP
+# CircuitRecall MCP
 
-Solderwright gives you a catalog of circuit blocks and checks to run on them. You choose the blocks and name the nets between them. Solderwright checks what it can and hands back files. The user reviews the result and decides what to build.
+CircuitRecall gives you a catalog of circuit blocks and checks to run on them. You choose the blocks and name the nets between them. CircuitRecall checks what it can and hands back files. The user reviews the result and decides what to build.
 
-Server: `https://mcp.solderwright.com/mcp`. No sign-in, no key. Free, with per-caller limits. If a limit is hit, the answer says how long to wait. Do not retry in a loop.
+Server: `https://mcp.circuitrecall.com/mcp`. No sign-in, no key. Free, with per-caller limits. If a limit is hit, the answer says how long to wait. Do not retry in a loop.
 
 ## The loop
 
@@ -18,7 +18,9 @@ Server: `https://mcp.solderwright.com/mcp`. No sign-in, no key. Free, with per-c
 6. `export` for a KiCad 10 project and fab files. See `export-for-fab`.
 7. Optional, all beta: `autoroute` to route copper for the user to review, `simulate_firmware` to watch firmware boot on a model of the board (nRF52840 only), `render_3d` for a GLB of the board.
 
-`get_design_knowledge` has short notes on heat, USB-C Rd, I2C pull-ups, traces and what SPICE leaves out. Use it before you guess.
+`get_design_knowledge` has short notes on heat, USB-C Rd, I2C pull-ups, traces, what SPICE leaves out, and on routing: return paths, plane splits, trace angles, stubs, via inductance, guard traces, length matching, creepage and clearance. Use it before you guess.
+
+On a board, `query_clearance` answers what copper is at a point or along a path. `apply_changes` can add, move and delete tracks, vias, zones and keepouts, and set a net class. `set_stackup` then `impedance` estimates a microstrip, stripline, coplanar waveguide, diff pair, trace current or via. `score_board` is a per-net heuristic plus hard rules for antenna keepouts, edge connectors and mains spacing. None of these mean the board works, is safe, or is ready to build.
 
 ## Rules for what you tell the user
 
@@ -27,7 +29,7 @@ Server: `https://mcp.solderwright.com/mcp`. No sign-in, no key. Free, with per-c
 - A passing simulation met the limits written next to that bench. It is a model.
 - Findings and warnings go to the user in plain words, not buried.
 - End with a reminder: review every sheet, check values against the datasheets of the parts you buy, and test before building or using anything.
-- You are working for the user, and the user is responsible for any design they build or use. Solderwright is a tool, and results are only as good as the model driving it and the user's review.
+- You are working for the user, and the user is responsible for any design they build or use. CircuitRecall is a tool, and results are only as good as the model driving it and the user's review.
 
 ## In beta
 
@@ -37,13 +39,15 @@ Firmware simulation, autoroute and a 3D board view are available to try.
 - `autoroute` returns a route for the user to review. The route is a starting point and still needs a human, especially on power and high-current paths.
 - `render_3d` returns a GLB model of the board.
 
-## Not available yet
+## Prices, quotes and bench data
 
-Live distributor prices, quotes, and blocks that were built and measured. If a tool for one of these answers that it is not available, tell the user plainly. Do not invent output.
+- You can't get live prices or a board quote from CircuitRecall. The BOM from `export` has distributor search links, and `lookup_offers` returns search links for each part number. Give the user those links and let them check price and stock.
+- `dfm_review` gives manufacturability notes for a fab house, not a price.
+- No block has been built and measured. Quote the badge each block carries; never describe a block as bench-proven.
 
 ## Limits and housekeeping
 
-- Full block detail is given for a working set of blocks each day, plenty for real design work, and blocks you have already opened stay open. Search for the user's need first and open only the blocks you are seriously considering. If the answer says the allowance is used, tell the user plainly and carry on with the blocks you have.
+- `get_block` is a preview: ports and ratings, specs, warnings, how far it was tested. Parts, values and nets come with a block once you place it in a project with `compose` or `apply_changes`; after that `get_block` with the `project_id` gives the full block. Place as many blocks as the design needs. Search for the user's need first and open only the blocks you are seriously considering.
 - Export files are kept about two hours. Projects are kept about seven days. Tell the user to download what they want to keep.
 - Heavy checks (`run_check`, `simulate`, `export`, `render_views`) can return a job id on a cold start. Poll `get_job` instead of calling again.
 - Boards come out as KiCad files, so the user can open the project and carry on by hand.
@@ -94,7 +98,10 @@ Pass either `project_id` (a composed project) or `block_id` (one block) to every
 
 - `run_check` runs KiCad ERC and DRC, then scores the JLCPCB, PCBWay and OSH Park profiles. Titles read `no ERC/DRC errors found` or `N ERC/DRC errors found`. That describes the check, not the design. Inter-block airwires are reported and are not finished routing. On a cold start it returns a job id: poll `get_job`.
 - `dfm_review` gives manufacturability notes for one fab (`fab`: `jlcpcb-standard-2l`, `pcbway-standard-2l`, `oshpark-2l`). Some findings map to an `apply_changes` patch. Geometry notes are not patches. It is not a quote.
-- `fmea` lists open, short, wrong-value, overvoltage and missing-capacitor failure modes for the blocks chosen. Coverage is partial and the result says so. It is not a safety analysis.
+- `fmea` has two stages. `stage` `design` reads the schematic. `stage` `layout` reads the board: current, spacing, return path, placement, assembly. Coverage is partial and the result says so. It is not a safety analysis.
+- `query_clearance` reports copper at a point or along a path, the nearest copper, overlaps, and pairs inside the clearance, with geometry you can move.
+- `score_board` is a per-net heuristic. The number is not a pass. Hard rules cover antenna keepouts, edge connectors, and mains spacing. A qualified person still reviews mains.
+- `impedance` is a closed-form estimate after `set_stackup`. It is not a measurement.
 - `render_views` returns SVGs of the schematic and the board for the chat. It is a picture of this sheet.
 
 ## Reviewing a board the user already has

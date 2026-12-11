@@ -1,6 +1,6 @@
 ---
 name: design-a-circuit
-description: Turn a plain-language circuit request into a composed Solderwright project. Use when the user says what they want to build, such as a 3.3 V supply from USB-C, a sensor input, a motor driver or an audio stage, and you need to pick blocks and join them.
+description: Turn a plain-language circuit request into a composed CircuitRecall project. Use when the user says what they want to build, such as a 3.3 V supply from USB-C, a sensor input, a motor driver or an audio stage, and you need to pick blocks and join them.
 ---
 
 # Design a circuit from a request

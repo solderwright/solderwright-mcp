@@ -1,14 +1,14 @@
 {
-  "name": "solderwright-mcp",
-  "version": "0.1.6",
-  "description": "Stdio bridge to the hosted Solderwright MCP at https://mcp.solderwright.com/mcp, for clients that can only start a local command.",
+  "name": "circuitrecall-mcp",
+  "version": "0.2.0",
+  "description": "Stdio bridge to the CircuitRecall MCP server at https://mcp.circuitrecall.com/mcp, for clients that can only start a local command.",
   "license": "MIT",
   "type": "module",
   "bin": {
-    "solderwright-mcp": "solderwright-mcp.js"
+    "circuitrecall-mcp": "circuitrecall-mcp.js"
   },
   "files": [
-    "solderwright-mcp.js",
+    "circuitrecall-mcp.js",
     "README.md",
     "LICENSE"
   ],
@@ -22,11 +22,11 @@
     "circuit",
     "electronics"
   ],
-  "homepage": "https://solderwright.com/connect/",
+  "homepage": "https://circuitrecall.com/connect/",
   "author": {
-    "name": "Solderwright",
-    "email": "info@solderwright.com",
-    "url": "https://solderwright.com/"
+    "name": "CircuitRecall",
+    "email": "info@circuitrecall.com",
+    "url": "https://circuitrecall.com/"
   },
   "repository": {
     "type": "git",
@@ -34,7 +34,7 @@
   },
   "bugs": {
     "url": "https://github.com/solderwright/solderwright-mcp/issues",
-    "email": "info@solderwright.com"
+    "email": "info@circuitrecall.com"
   },
   "publishConfig": {
     "access": "public"
