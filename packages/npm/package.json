@@ -30,10 +30,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/solderwright/solderwright-mcp.git"
+    "url": "git+https://github.com/circuitrecall/circuitrecall-mcp.git"
   },
   "bugs": {
-    "url": "https://github.com/solderwright/solderwright-mcp/issues",
+    "url": "https://github.com/circuitrecall/circuitrecall-mcp/issues",
     "email": "info@circuitrecall.com"
   },
   "publishConfig": {

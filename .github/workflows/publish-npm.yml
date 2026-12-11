@@ -12,8 +12,8 @@ name: Publish npm
 # its first successful Actions publish within 2 days of being created.
 #
 # On npmjs.com → package Settings → Trusted Publisher → GitHub Actions:
-#   Organization or user: the GitHub owner of this repo (solderwright today; circuitrecall after the transfer)
-#   Repository: this repo's name (solderwright-mcp today; circuitrecall-mcp after the transfer)
+#   Organization or user: circuitrecall
+#   Repository: this repo's name (circuitrecall-mcp)
 #   Workflow filename: publish-npm.yml
 #   Environment name: (leave blank unless you add a GitHub Environment)
 #   Allowed actions: allow npm publish (and provenance is automatic on OIDC)

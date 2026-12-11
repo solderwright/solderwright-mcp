@@ -9,7 +9,7 @@
     "url": "https://circuitrecall.com/"
   },
   "homepage": "https://circuitrecall.com/connect/",
-  "repository": "https://github.com/solderwright/solderwright-mcp",
+  "repository": "https://github.com/circuitrecall/circuitrecall-mcp",
   "license": "MIT",
   "keywords": [
     "mcp",
