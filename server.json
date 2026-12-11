@@ -1,14 +1,14 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "com.solderwright/solderwright",
-  "title": "Solderwright",
-  "description": "Design circuits with your AI agent: circuit blocks, simulation, checks and KiCad files.",
-  "version": "0.1.6",
-  "websiteUrl": "https://solderwright.com/connect/",
+  "name": "com.circuitrecall/circuitrecall",
+  "title": "CircuitRecall",
+  "description": "Ask your AI agent for a circuit and get a design to review. Circuit blocks, checks and board files.",
+  "version": "0.2.0",
+  "websiteUrl": "https://circuitrecall.com/connect/",
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://mcp.solderwright.com/mcp"
+      "url": "https://mcp.circuitrecall.com/mcp"
     }
   ]
 }

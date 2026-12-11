@@ -1,6 +1,6 @@
 ---
 name: export-for-fab
-description: Export a Solderwright project as a KiCad 10 project and the files a board house asks for: Gerbers, drill, pick-and-place, BOM, IPC-2581, ODB++ and a fab zip. Use when the user wants files to open in KiCad or send to JLCPCB, PCBWay or OSH Park.
+description: Export a CircuitRecall project as a KiCad 10 project and the files a board house asks for: Gerbers, drill, pick-and-place, BOM, IPC-2581, ODB++ and a fab zip. Use when the user wants files to open in KiCad or send to JLCPCB, PCBWay or OSH Park.
 ---
 
 # Export for fab

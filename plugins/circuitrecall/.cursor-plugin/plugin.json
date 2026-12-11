@@ -1,13 +1,13 @@
 {
-  "name": "solderwright",
+  "name": "circuitrecall",
   "description": "Design circuits with your AI agent. Circuit blocks, simulation, checks and KiCad files to review. Free, no account.",
   "version": "0.1.0",
   "author": {
-    "name": "Solderwright",
-    "email": "info@solderwright.com"
+    "name": "CircuitRecall",
+    "email": "info@circuitrecall.com"
   },
-  "homepage": "https://solderwright.com/connect/",
-  "repository": "https://github.com/solderwright/solderwright-mcp",
+  "homepage": "https://circuitrecall.com/connect/",
+  "repository": "https://github.com/circuitrecall/circuitrecall-mcp",
   "license": "MIT",
   "keywords": [
     "mcp",
@@ -15,7 +15,7 @@
     "kicad",
     "circuit",
     "electronics",
-    "solderwright"
+    "circuitrecall"
   ],
   "logo": "assets/logo.svg",
   "skills": "skills",

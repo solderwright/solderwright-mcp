@@ -1,5 +1,5 @@
 {
   "mcpServers": {
-    "solderwright": { "type": "http", "url": "https://mcp.solderwright.com/mcp" }
+    "circuitrecall": { "type": "http", "url": "https://mcp.circuitrecall.com/mcp" }
   }
 }

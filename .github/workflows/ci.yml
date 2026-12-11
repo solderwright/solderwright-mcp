@@ -22,8 +22,8 @@ jobs:
         run: python3 scripts/build-packages.py
       - name: Validate .mcpb
         run: |
-          npx --yes @anthropic-ai/mcpb unpack dist/solderwright.mcpb /tmp/solderwright-mcpb
-          npx --yes @anthropic-ai/mcpb validate /tmp/solderwright-mcpb/manifest.json
-          npx --yes @anthropic-ai/mcpb info dist/solderwright.mcpb
+          npx --yes @anthropic-ai/mcpb unpack dist/circuitrecall.mcpb /tmp/circuitrecall-mcpb
+          npx --yes @anthropic-ai/mcpb validate /tmp/circuitrecall-mcpb/manifest.json
+          npx --yes @anthropic-ai/mcpb info dist/circuitrecall.mcpb
       - name: Bridge smoke test against the public MCP
         run: node scripts/smoke-bridge.mjs

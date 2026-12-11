@@ -1,6 +1,6 @@
 ---
 name: simulate-and-read-results
-description: Run Solderwright SPICE benches and explain the results: corner runs, margin and waveforms. Use when the user wants to see how a circuit behaves, asks for simulation, tolerance or temperature results, or wants to compare block choices.
+description: Run CircuitRecall SPICE benches and explain the results: corner runs, margin and waveforms. Use when the user wants to see how a circuit behaves, asks for simulation, tolerance or temperature results, or wants to compare block choices.
 ---
 
 # Simulate and read results

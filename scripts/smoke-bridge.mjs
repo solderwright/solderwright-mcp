@@ -5,8 +5,8 @@ import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const bridge = join(root, "packages/npm/solderwright-mcp.js");
-const url = process.env.SOLDERWRIGHT_MCP_URL || "https://mcp.solderwright.com/mcp";
+const bridge = join(root, "packages/npm/circuitrecall-mcp.js");
+const url = process.env.CIRCUITRECALL_MCP_URL || process.env.SOLDERWRIGHT_MCP_URL || "https://mcp.circuitrecall.com/mcp";
 
 const child = spawn(process.execPath, [bridge, "--url", url], {
   stdio: ["pipe", "pipe", "inherit"],
@@ -59,10 +59,10 @@ try {
   const init = await send("initialize", {
     protocolVersion: "2025-03-26",
     capabilities: {},
-    clientInfo: { name: "solderwright-smoke", version: "0.1.0" },
+    clientInfo: { name: "circuitrecall-smoke", version: "0.1.0" },
   });
   const info = init.serverInfo || {};
-  if (info.name !== "solderwright") throw new Error(`unexpected server name ${info.name}`);
+  if (String(info.name).toLowerCase() !== "circuitrecall") throw new Error(`unexpected server name ${info.name}`);
   if (!info.version) throw new Error("missing serverInfo.version");
   child.stdin.write(JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" }) + "\n");
   const listed = await send("tools/list", {});

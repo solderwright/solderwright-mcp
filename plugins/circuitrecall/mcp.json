@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "circuitrecall": {
+      "type": "http",
+      "url": "https://mcp.circuitrecall.com/mcp"
+    }
+  }
+}

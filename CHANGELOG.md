@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0 — 2026-12-11
+
+- SolderWright is now **CircuitRecall**. Same server, same tools, new name.
+- New server address: `https://mcp.circuitrecall.com/mcp`. The old `https://mcp.solderwright.com/mcp` keeps answering for now, so existing setups don't break, but please switch.
+- The npm bridge is now `circuitrecall-mcp` (`npx -y circuitrecall-mcp`). `solderwright-mcp` will be deprecated once the new package is live.
+- Plugins, skills and bundles are renamed to `circuitrecall`. `dist/solderwright-mcp.js` stays as a copy of the new bridge so old links keep working.
+- Registry name: `com.circuitrecall/circuitrecall`.
+
 ## 0.1.6 — 2026-12-08
 
 The hosted catalog has 1,136 blocks, and the older custom lithium charger blocks were removed. FMEA can now check a routed layout: return paths, ESP32 antenna keepouts, the saved stackup, and SPICE fault injection. Routing adds constraints, coupled microstrip, zones, skew, and layer export. The bench can cross-probe schematic nets and measure the board. Placement is faster. The `solderwright-mcp` bridge is now on npm (`npx -y solderwright-mcp`) and is published from GitHub Actions with provenance.

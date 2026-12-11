@@ -1,17 +1,17 @@
 #!/usr/bin/env node
-// Solderwright MCP stdio bridge. MIT License.
-// Forwards JSON-RPC between a local MCP client (stdio) and the Solderwright server over HTTP.
+// CircuitRecall MCP stdio bridge. MIT License.
+// Forwards JSON-RPC between a local MCP client (stdio) and the CircuitRecall server over HTTP.
 // It holds no design logic and no secrets. Use it for clients that can only start a local command.
 // Newline-delimited JSON is the MCP stdio transport. Content-Length framing is also understood.
 import { stdin, stdout, stderr } from "node:process";
 
 const VERSION = "0.1.0";
-const DEFAULT_URL = "https://mcp.solderwright.com/mcp";
+const DEFAULT_URL = "https://mcp.circuitrecall.com/mcp";
 
 function targetUrl() {
   const i = process.argv.indexOf("--url");
   if (i >= 0 && process.argv[i + 1]) return process.argv[i + 1];
-  return process.env.SOLDERWRIGHT_MCP_URL || DEFAULT_URL;
+  return process.env.CIRCUITRECALL_MCP_URL || process.env.SOLDERWRIGHT_MCP_URL || DEFAULT_URL;
 }
 
 const url = targetUrl();
@@ -47,7 +47,7 @@ async function forward(message) {
   const headers = {
     "content-type": "application/json",
     accept: "application/json, text/event-stream",
-    "user-agent": `solderwright-mcp-bridge/${VERSION}`,
+    "user-agent": `circuitrecall-mcp-bridge/${VERSION}`,
   };
   if (sessionId) headers["mcp-session-id"] = sessionId;
   const res = await fetch(url, { method: "POST", headers, body: JSON.stringify(message) });
@@ -71,7 +71,7 @@ async function handle(message) {
     if (message && message.id !== undefined) {
       send({ jsonrpc: "2.0", id: message.id, error: { code: -32000, message: String((e && e.message) || e).slice(0, 300) } });
     } else {
-      stderr.write(`solderwright-mcp: ${String((e && e.message) || e)}\n`);
+      stderr.write(`circuitrecall-mcp: ${String((e && e.message) || e)}\n`);
     }
   }
 }
