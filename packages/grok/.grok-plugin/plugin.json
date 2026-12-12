@@ -1,6 +1,6 @@
 {
   "name": "circuitrecall",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Use this when the user wants to design, check, simulate or export a circuit or PCB, or mentions CircuitRecall or KiCad. CircuitRecall gives your assistant circuit blocks and checks, and hands back a schematic view, simulation results and KiCad and fab files for the user to review. No sign-in.",
   "author": { "name": "CircuitRecall", "url": "https://circuitrecall.com/" },
   "homepage": "https://circuitrecall.com/connect/",

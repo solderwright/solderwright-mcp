@@ -29,13 +29,13 @@ Ask only for what you cannot assume: input source and voltage, output voltage an
 - `prefix` gives each block its own reference namespace. Members are `PREFIX.PORT`.
 - Typed ports on a joined net are checked: rail voltage and current, logic level, analog range, bus type. Mismatches come back as findings with a code such as `COMPAT.rail_voltage`.
 - Copper between blocks is not routed. Say so when you show the result.
-- The result carries a `project_id`. Keep it. Use `apply_changes` (`add_block`, `remove_block`, `connect`, `disconnect`, `ack`) to edit it, `get_state` and `diff` to look, `branch` and `revert` to try alternatives.
+- The result carries a `project_id`. Keep it. Use `edit_design` (`add_block`, `remove_block`, `connect`, `disconnect`, `ack`) to edit it, `get_project` and `get_project view=diff` to look, `manage_project action=branch` and `manage_project action=revert` to try alternatives.
 
 ## 4. Read the findings
 
 - Report every finding to the user. Do not hide a warning to make the answer tidy.
 - A mismatch is a question, not always an error. Read the block with `get_block` before you decide a connection is wrong, and tell the user what you found.
-- Fix the design with `apply_changes`, then compose or check again. Do not argue with a finding.
+- Fix the design with `edit_design`, then compose or check again. Do not argue with a finding.
 
 ## 5. Hand over
 

@@ -3,7 +3,7 @@
   "name": "com.circuitrecall/circuitrecall",
   "title": "CircuitRecall",
   "description": "Ask your AI agent for a circuit and get a design to review. Circuit blocks, checks and board files.",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "websiteUrl": "https://circuitrecall.com/connect/",
   "remotes": [
     {

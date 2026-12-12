@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0 — 2026-12-11
+
+Fewer, clearer tools. The 41 tools are now 19, each named `verb_noun` and each with an output schema, so agents pick the right one more often.
+
+- Related tools are merged: `manage_project` starts, branches, reverts and deletes projects; `get_project` shows state, revisions, a diff, or a list of your projects; `edit_design`, `check_design`, `query_layout`, `render_design`, `export_files`, `simulate_circuit`, `route_board` and the three bench tools cover the rest.
+- New: list your projects, see every revision of a project, and delete a project you no longer need.
+- The old tool names still work, so existing setups and prompts keep running.
+
 ## 0.2.0 — 2026-12-11
 
 - SolderWright is now **CircuitRecall**. Same server, same tools, new name.

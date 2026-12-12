@@ -1,6 +1,6 @@
 {
   "name": "circuitrecall-mcp",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Stdio bridge to the CircuitRecall MCP server at https://mcp.circuitrecall.com/mcp, for clients that can only start a local command.",
   "license": "MIT",
   "type": "module",
@@ -22,21 +22,5 @@
     "circuit",
     "electronics"
   ],
-  "homepage": "https://circuitrecall.com/connect/",
-  "author": {
-    "name": "CircuitRecall",
-    "email": "info@circuitrecall.com",
-    "url": "https://circuitrecall.com/"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/circuitrecall/circuitrecall-mcp.git"
-  },
-  "bugs": {
-    "url": "https://github.com/circuitrecall/circuitrecall-mcp/issues",
-    "email": "info@circuitrecall.com"
-  },
-  "publishConfig": {
-    "access": "public"
-  }
+  "homepage": "https://circuitrecall.com/connect/"
 }

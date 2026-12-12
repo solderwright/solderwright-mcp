@@ -1,7 +1,7 @@
 {
   "name": "circuitrecall",
   "displayName": "CircuitRecall",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "description": "Design circuits with your AI agent. Circuit blocks, simulation, checks and KiCad files to review. Free, no account.",
   "author": {
     "name": "CircuitRecall",

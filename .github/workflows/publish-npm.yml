@@ -5,7 +5,7 @@ name: Publish npm
 #
 # First-time catch: npm currently requires the package to already exist on the
 # registry before a trusted publisher can be attached. Do a one-time local
-# `npm publish --access public` from the npm account `solderwright` (dev@solderwright.com, which also owns circuitrecall-mcp),
+# `npm publish --access public` from the npm account `circuitrecall` (dev@circuitrecall.com, which owns circuitrecall-mcp),
 # then add the trusted publisher below (or `npm trust github circuitrecall-mcp
 # --repo <owner>/<repo of this workflow> --file publish-npm.yml`), and use this
 # workflow for every later tag. The trusted-publisher config must complete

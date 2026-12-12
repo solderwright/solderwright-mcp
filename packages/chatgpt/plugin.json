@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "circuitrecall",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Design circuits with your AI agent. Circuit blocks, simulation, checks and KiCad files to review. Free, no account.",
   "author": { "name": "CircuitRecall", "email": "info@circuitrecall.com", "url": "https://circuitrecall.com/" },
   "homepage": "https://circuitrecall.com/connect/",

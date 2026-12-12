@@ -5,7 +5,7 @@ description: Run CircuitRecall SPICE benches and explain the results: corner run
 
 # Simulate and read results
 
-`simulate` runs each block's ngspice bench with `project_id` or `block_id`.
+`simulate_circuit` runs each block's ngspice bench with `project_id` or `block_id`.
 
 ## What it runs
 
