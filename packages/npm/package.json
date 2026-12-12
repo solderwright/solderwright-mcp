@@ -22,5 +22,21 @@
     "circuit",
     "electronics"
   ],
-  "homepage": "https://circuitrecall.com/connect/"
+  "homepage": "https://circuitrecall.com/connect/",
+  "author": {
+    "name": "CircuitRecall",
+    "email": "info@circuitrecall.com",
+    "url": "https://circuitrecall.com/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/circuitrecall/circuitrecall-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/circuitrecall/circuitrecall-mcp/issues",
+    "email": "info@circuitrecall.com"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
 }
